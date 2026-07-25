@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaming Universe</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#050505;
+color:white;
+}
+
+header{
+text-align:center;
+padding:30px;
+background:#111;
+box-shadow:0 0 15px #00ff88;
+}
+
+h1{
+color:#00ff88;
+font-size:3rem;
+text-shadow:0 0 15px #00ff88;
+}
+
+.controls{
+padding:20px;
+text-align:center;
+}
+
+input{
+width:70%;
+max-width:500px;
+padding:12px;
+border:none;
+border-radius:25px;
+background:#222;
+color:white;
+}
+
+button{
+padding:10px 15px;
+margin:5px;
+border:none;
+border-radius:20px;
+background:#00ff88;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.games{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.card{
+background:#111;
+border-radius:15px;
+padding:20px;
+text-align:center;
+transition:.3s;
+box-shadow:0 0 10px rgba(0,255,136,.3);
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px #00ff88;
+}
+
+.thumb{
+height:120px;
+background:#1e1e1e;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:50px;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+.card h3{
+color:#00ff88;
+margin-bottom:10px;
+}
+
+.favorite{
+cursor:pointer;
+font-size:22px;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#111;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎮 GAMING UNIVERSE 🎮</h1>
+<p>School Free-Time Gaming Portal</p>
+</header>
+
+<div class="controls">
+<input id="search" placeholder="Search games...">
+<br><br>
+
+<button onclick="filterGames('all')">All</button>
+<button onclick="filterGames('Action')">Action</button>
+<button onclick="filterGames('Racing')">Racing</button>
+<button onclick="filterGames('Puzzle')">Puzzle</button>
+<button onclick="filterGames('Sports')">Sports</button>
+
+<button onclick="randomGame()">🎲 Random Game</button>
+</div>
+
+<div class="games" id="games">
+
+<div class="card" data-category="Action">
+<div class="thumb">🔫</div>
+<h3>Krunker</h3>
+<span class="favorite">⭐</span>
+</div>
+
+<div class="card" data-category="Action">
+<div class="thumb">🥚</div>
+<h3>Shell Shockers</h3>
+<span class="favorite">⭐</span>
+</div>
+
+<div class="card" data-category="Puzzle">
+<div class="thumb">🧩</div>
+<h3>2048</h3>
+<span class="favorite">⭐</span>
+</div>
+
+<div class="card" data-category="Puzzle">
+<div class="thumb">♟️</div>
+<h3>Chess</h3>
+<span class="favorite">⭐</span>
+</div>
+
+<div class="card" data-category="Puzzle">
+<div class="thumb">🟦</div>
+<h3>Tetris</h3>
+<span class="favorite">⭐</span>
+</div>
+
+<div class="card" data-category="Racing">
+<div class="thumb">🏎️</div>
+<h3>Drift Hunters</h3>
+<span class="favorite">⭐</span>
+</div>
+
+<div class="card" data-category="Racing">
+<div class="thumb">🏍️</div>
+<h3>Moto X3M</h3>
+<span class="favorite">⭐</span>
+</div>
+
+<div class="card" data-category="Racing">
+<div class="thumb">🚗</div>
+<h3>Drive Mad</h3>
+<span class="favorite">⭐</span>
+</div>
+
+<div class="card" data-category="Sports">
+<div class="thumb">🏀</div>
+<h3>Basketball Stars</h3>
+<span class="favorite">⭐</span>
+</div>
+
+<div class="card" data-category="Sports">
+<div class="thumb">⚽</div>
+<h3>Soccer Skills</h3>
+<span class="favorite">⭐</span>
+</div>
+
+<div class="card" data-category="Action">
+<div class="thumb">🐍</div>
+<h3>Slither.io</h3>
+<span class="favorite">⭐</span>
+</div>
+
+<div class="card" data-category="Action">
+<div class="thumb">🟢</div>
+<h3>Agar.io</h3>
+<span class="favorite">⭐</span>
+</div>
+
+</div>
+
+<footer>
+Gaming Universe © 2026
+</footer>
+
+<script>
+
+const search=document.getElementById("search");
+
+search.addEventListener("keyup",()=>{
+let filter=search.value.toLowerCase();
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+let text=card.innerText.toLowerCase();
+card.style.display=text.includes(filter)
+? "block"
+: "none";
+});
+});
+
+function filterGames(category){
+
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+if(category==="all"){
+card.style.display="block";
+}
+else{
+card.style.display=
+card.dataset.category===category
+? "block"
+: "none";
+}
+});
+}
+
+function randomGame(){
+
+const cards=
+Array.from(document.querySelectorAll(".card"));
+
+const random=
+cards[Math.floor(Math.random()*cards.length)];
+
+alert("Try playing: " +
+random.querySelector("h3").textContent);
+}
+
+document.querySelectorAll(".favorite")
+.forEach(star=>{
+
+star.addEventListener("click",()=>{
+
+if(star.textContent==="⭐"){
+star.textContent="💚";
+}
+else{
+star.textContent="⭐";
+}
+});
+});
+
+</script>
+
+</body>
+</html>
